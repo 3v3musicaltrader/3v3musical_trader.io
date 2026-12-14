@@ -267,6 +267,7 @@ footer{
  main{padding:45px 18px}
 }
 </style>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -441,9 +442,45 @@ const musicalFields = [
  "CAST"
 ];
 
-// Inizialmente il catalogo è vuoto.
-// I dati verranno collegati al database in una fase successiva.
-const musicals = [];
+// Collegamento a Supabase
+const SUPABASE_URL = "https://oqbkauxzetwvabtqzmde.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_uyA2dGRH1bkCINhT8tGxPg_8CmN2nPx";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let musicals = [];
+
+async function loadMusicals() {
+  const { data, error } = await supabaseClient
+    .from("Bootlegs")
+    .select("*")
+    .order("titolo", { ascending: true });
+
+  if (error) {
+    console.error("Errore nel caricamento:", error);
+    return;
+  }
+
+  musicals = data.map(row => ({
+    TITOLO: row.titolo,
+    DATA: row.data,
+    MASTER: row.master,
+    TEATRO: row.teatro,
+    "CITTÀ": row.citta,
+    LOCANDINA: row.locandina,
+    FORMATO: row.formato,
+    DIMENSIONI: row.dimensioni,
+    NFT: row.nft_scadenza,
+    NOTE: row.note,
+    CAST: row.cast,
+    giftable: row.giftable
+  }));
+
+  renderCatalog();
+}
 
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
@@ -548,7 +585,7 @@ tableButton.addEventListener("click", () => {
 searchInput.addEventListener("input", renderCatalog);
 sortSelect.addEventListener("change", renderCatalog);
 
-renderCatalog();
+loadMusicals();
 
 </script>
 
