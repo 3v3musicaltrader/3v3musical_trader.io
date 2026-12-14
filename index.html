@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3v3 Musical Trader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111116;color:#f5f0e9;font-family:Arial,sans-serif}
+header{padding:22px 6%;background:#19191f;border-bottom:1px solid #39343b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.logo{font-size:21px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#d9ad67}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#d9ad67}
+.hero{padding:110px 8%;background:linear-gradient(110deg,#282027,#111116 75%)}
+.hero small{color:#d9ad67;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);margin:22px 0;max-width:750px}
+.hero p{color:#c4bec3;line-height:1.8;max-width:570px;font-size:17px}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:14px 22px;background:#d9ad67;color:#17130e;text-decoration:none;font-weight:bold;border-radius:4px}
+.btn.alt{background:transparent;color:white;border:1px solid #777}
+main{max-width:1150px;margin:auto;padding:65px 25px}
+h2{font-size:28px}
+.intro{color:#aaa4ae;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#1c1b23;border:1px solid #39343f;padding:28px;border-radius:7px;min-height:180px}
+.card small{color:#d9ad67;letter-spacing:2px}
+.card h3{font-size:22px}
+.card p{color:#aaa4ae;line-height:1.6}
+footer{padding:28px;text-align:center;border-top:1px solid #39343f;color:#aaa4ae;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">3v3 <span>MUSICAL</span> TRADER</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#archivio">Archivio</a>
+<a href="#trading">Trading List</a>
+<a href="#wanted">Wanted List</a>
+<a href="#info">Info</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<small>The musical collection</small>
+<h1>Il palcoscenico continua qui.</h1>
+<p>Un archivio dedicato alle registrazioni di musical. Esplora la collezione, scopri i titoli disponibili e trova nuove registrazioni da aggiungere alla tua raccolta.</p>
+<a class="btn" href="#archivio">Esplora l'archivio</a>
+<a class="btn alt" href="#trading">Scopri gli scambi</a>
+</section>
+
+<main>
+<section id="archivio">
+<h2>Esplora il catalogo</h2>
+<p class="intro">Tutto il mondo del musical, raccolto in un unico posto.</p>
+<div class="cards">
+<div class="card">
+<small>01 / COLLECTION</small>
+<h3>Archivio</h3>
+<p>Scopri tutti i musical presenti nella collezione, con locandine e informazioni dettagliate.</p>
+</div>
+<div class="card" id="trading">
+<small>02 / EXCHANGE</small>
+<h3>Trading List</h3>
+<p>Consulta le registrazioni disponibili e prepara una proposta di scambio.</p>
+</div>
+<div class="card" id="wanted">
+<small>03 / WANTED</small>
+<h3>Wanted List</h3>
+<p>Scopri quali registrazioni sono ricercate e quali titoli vorresti trovare.</p>
+</div>
+</div>
+</section>
+<section id="info" style="padding-top:55px">
+<h2>Benvenuto su 3v3 Musical Trader</h2>
+<p class="intro">Un progetto dedicato agli appassionati di teatro musicale.</p>
+</section>
+</main>
+
+<footer>© 3v3 Musical Trader · Musical Recording Archive</footer>
+</body>
+</html>
