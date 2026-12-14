@@ -1,83 +1,556 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3v3 Musical Trader</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#111116;color:#f5f0e9;font-family:Arial,sans-serif}
-header{padding:22px 6%;background:#19191f;border-bottom:1px solid #39343b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-.logo{font-size:21px;font-weight:bold;letter-spacing:2px}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ background:#111116;
+ color:#f5f0e9;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 6%;
+ background:#19191f;
+ border-bottom:1px solid #39343b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:20px;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
 .logo span{color:#d9ad67}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
+
+nav{
+ display:flex;
+ gap:22px;
+ flex-wrap:wrap;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ font-size:14px;
+}
+
 nav a:hover{color:#d9ad67}
-.hero{padding:110px 8%;background:linear-gradient(110deg,#282027,#111116 75%)}
-.hero small{color:#d9ad67;letter-spacing:4px;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,76px);margin:22px 0;max-width:750px}
-.hero p{color:#c4bec3;line-height:1.8;max-width:570px;font-size:17px}
-.btn{display:inline-block;margin:22px 10px 0 0;padding:14px 22px;background:#d9ad67;color:#17130e;text-decoration:none;font-weight:bold;border-radius:4px}
-.btn.alt{background:transparent;color:white;border:1px solid #777}
-main{max-width:1150px;margin:auto;padding:65px 25px}
+
+.hero{
+ padding:110px 8%;
+ background:linear-gradient(110deg,#282027,#111116 75%);
+}
+
+.hero small{
+ color:#d9ad67;
+ letter-spacing:4px;
+ text-transform:uppercase;
+}
+
+h1{
+ font-size:clamp(42px,7vw,76px);
+ margin:22px 0;
+ max-width:750px;
+}
+
+.hero p{
+ color:#c4bec3;
+ line-height:1.8;
+ max-width:570px;
+ font-size:17px;
+}
+
+.btn{
+ display:inline-block;
+ margin:22px 10px 0 0;
+ padding:14px 22px;
+ background:#d9ad67;
+ color:#17130e;
+ text-decoration:none;
+ font-weight:bold;
+ border-radius:4px;
+ border:0;
+ cursor:pointer;
+}
+
+.btn.alt{
+ background:transparent;
+ color:white;
+ border:1px solid #777;
+}
+
+main{
+ max-width:1250px;
+ margin:auto;
+ padding:65px 25px;
+}
+
+section{scroll-margin-top:25px}
+
 h2{font-size:28px}
-.intro{color:#aaa4ae;margin-bottom:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:#1c1b23;border:1px solid #39343f;padding:28px;border-radius:7px;min-height:180px}
-.card small{color:#d9ad67;letter-spacing:2px}
+
+.intro{
+ color:#aaa4ae;
+ margin-bottom:30px;
+ line-height:1.7;
+}
+
+.catalog-tools{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:25px 0;
+}
+
+.catalog-tools input,
+.catalog-tools select{
+ background:#1c1b23;
+ border:1px solid #49434f;
+ color:white;
+ padding:13px;
+ border-radius:4px;
+ font-size:14px;
+}
+
+.catalog-tools input{
+ flex:1;
+ min-width:200px;
+}
+
+.view-button{
+ background:#292630;
+ color:white;
+ border:1px solid #49434f;
+ padding:12px 17px;
+ border-radius:4px;
+ cursor:pointer;
+}
+
+.view-button.active{
+ background:#d9ad67;
+ color:#17130e;
+ border-color:#d9ad67;
+}
+
+.catalog-info{
+ color:#aaa4ae;
+ margin:15px 0 22px;
+ font-size:14px;
+}
+
+.musical-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:22px;
+}
+
+.musical-card{
+ background:#1c1b23;
+ border:1px solid #39343f;
+ border-radius:7px;
+ overflow:hidden;
+}
+
+.poster{
+ height:260px;
+ background:linear-gradient(145deg,#302630,#17151b);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#8f8490;
+ text-align:center;
+ padding:20px;
+ font-size:14px;
+}
+
+.musical-card h3{
+ padding:0 16px;
+ margin:16px 0 8px;
+}
+
+.musical-card p{
+ padding:0 16px 15px;
+ margin:0;
+ color:#aaa4ae;
+ font-size:13px;
+}
+
+.table-container{
+ overflow-x:auto;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:#1c1b23;
+}
+
+th,td{
+ padding:15px;
+ text-align:left;
+ border-bottom:1px solid #39343f;
+ font-size:13px;
+}
+
+th{
+ color:#d9ad67;
+ letter-spacing:1px;
+}
+
+td{color:#ddd}
+
+.empty-message{
+ background:#1c1b23;
+ border:1px solid #39343f;
+ border-radius:7px;
+ padding:35px;
+ text-align:center;
+ color:#aaa4ae;
+ line-height:1.8;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+
+.card{
+ background:#1c1b23;
+ border:1px solid #39343f;
+ padding:28px;
+ border-radius:7px;
+ min-height:180px;
+}
+
+.card small{
+ color:#d9ad67;
+ letter-spacing:2px;
+}
+
 .card h3{font-size:22px}
-.card p{color:#aaa4ae;line-height:1.6}
-footer{padding:28px;text-align:center;border-top:1px solid #39343f;color:#aaa4ae;font-size:13px}
+
+.card p{
+ color:#aaa4ae;
+ line-height:1.6;
+}
+
+footer{
+ padding:28px;
+ text-align:center;
+ border-top:1px solid #39343f;
+ color:#aaa4ae;
+ font-size:13px;
+}
+
+.hidden{display:none}
+
+@media(max-width:600px){
+ header{padding:20px}
+ nav{gap:14px}
+ .hero{padding:75px 7%}
+ main{padding:45px 18px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">3v3 <span>MUSICAL</span> TRADER</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#archivio">Archivio</a>
-<a href="#trading">Trading List</a>
-<a href="#wanted">Wanted List</a>
-<a href="#info">Info</a>
-</nav>
+ <div class="logo">3v3 <span>MUSICAL</span> TRADER</div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#archivio">Archivio</a>
+  <a href="#trading">Trading List</a>
+  <a href="#wanted">Wanted List</a>
+  <a href="#info">Info</a>
+ </nav>
 </header>
 
 <section class="hero" id="home">
-<small>The musical collection</small>
-<h1>Il palcoscenico continua qui.</h1>
-<p>Un archivio dedicato alle registrazioni di musical. Esplora la collezione, scopri i titoli disponibili e trova nuove registrazioni da aggiungere alla tua raccolta.</p>
-<a class="btn" href="#archivio">Esplora l'archivio</a>
-<a class="btn alt" href="#trading">Scopri gli scambi</a>
+ <small>The musical collection</small>
+
+ <h1>Il palcoscenico continua qui.</h1>
+
+ <p>
+ Un archivio dedicato alle registrazioni di musical.
+ Esplora la collezione, scopri i titoli disponibili
+ e trova nuove registrazioni da aggiungere alla tua raccolta.
+ </p>
+
+ <a class="btn" href="#archivio">Esplora l'archivio</a>
+ <a class="btn alt" href="#trading">Scopri gli scambi</a>
 </section>
 
 <main>
+
 <section id="archivio">
-<h2>Esplora il catalogo</h2>
-<p class="intro">Tutto il mondo del musical, raccolto in un unico posto.</p>
-<div class="cards">
-<div class="card">
-<small>01 / COLLECTION</small>
-<h3>Archivio</h3>
-<p>Scopri tutti i musical presenti nella collezione, con locandine e informazioni dettagliate.</p>
-</div>
-<div class="card" id="trading">
-<small>02 / EXCHANGE</small>
-<h3>Trading List</h3>
-<p>Consulta le registrazioni disponibili e prepara una proposta di scambio.</p>
-</div>
-<div class="card" id="wanted">
-<small>03 / WANTED</small>
-<h3>Wanted List</h3>
-<p>Scopri quali registrazioni sono ricercate e quali titoli vorresti trovare.</p>
-</div>
-</div>
+
+ <h2>Archivio Musical</h2>
+
+ <p class="intro">
+ Esplora tutte le registrazioni presenti nella collezione.
+ Cerca un titolo oppure consulta il catalogo nelle due visualizzazioni.
+ </p>
+
+ <div class="catalog-tools">
+
+  <input
+   type="search"
+   id="searchInput"
+   placeholder="Cerca un musical..."
+   aria-label="Cerca un musical"
+  >
+
+  <select id="sortSelect" aria-label="Ordina catalogo">
+   <option value="az">Titolo: A – Z</option>
+   <option value="za">Titolo: Z – A</option>
+  </select>
+
+  <button class="view-button active" id="gridButton">
+   Locandine
+  </button>
+
+  <button class="view-button" id="tableButton">
+   Tabella
+  </button>
+
+ </div>
+
+ <div class="catalog-info" id="catalogCount">
+  0 musical presenti nell'archivio
+ </div>
+
+ <div id="gridView" class="musical-grid"></div>
+
+ <div id="tableView" class="table-container hidden">
+  <table>
+   <thead>
+    <tr>
+     <th>TITOLO</th>
+     <th>DATA</th>
+     <th>MASTER</th>
+     <th>TEATRO</th>
+     <th>CITTÀ</th>
+     <th>FORMATO</th>
+    </tr>
+   </thead>
+   <tbody id="tableBody"></tbody>
+  </table>
+ </div>
+
+ <div id="emptyMessage" class="empty-message">
+  <h3>La collezione sta prendendo forma!</h3>
+  <p>
+   Al momento non ci sono musical da visualizzare.
+   I titoli aggiunti al catalogo compariranno qui.
+  </p>
+ </div>
+
 </section>
-<section id="info" style="padding-top:55px">
-<h2>Benvenuto su 3v3 Musical Trader</h2>
-<p class="intro">Un progetto dedicato agli appassionati di teatro musicale.</p>
+
+<section id="trading" style="padding-top:75px">
+
+ <h2>Trading List</h2>
+
+ <p class="intro">
+ Le registrazioni disponibili per lo scambio.
+ Qui potrai consultare i titoli che fanno parte della tua lista di trading.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <small>EXCHANGE</small>
+   <h3>Prossimamente</h3>
+   <p>
+    La lista delle registrazioni disponibili sarà consultabile in questa sezione.
+   </p>
+  </div>
+ </div>
+
 </section>
+
+<section id="wanted" style="padding-top:75px">
+
+ <h2>Wanted List</h2>
+
+ <p class="intro">
+ I musical e le registrazioni che stai cercando.
+ </p>
+
+ <div class="cards">
+  <div class="card">
+   <small>WANTED</small>
+   <h3>Prossimamente</h3>
+   <p>
+    Qui troverai la lista delle registrazioni ricercate.
+   </p>
+  </div>
+ </div>
+
+</section>
+
+<section id="info" style="padding-top:75px">
+
+ <h2>Benvenuto su 3v3 Musical Trader</h2>
+
+ <p class="intro">
+ Un progetto dedicato agli appassionati di teatro musicale,
+ alla raccolta di registrazioni e alla condivisione della passione
+ per il musical.
+ </p>
+
+</section>
+
 </main>
 
-<footer>© 3v3 Musical Trader · Musical Recording Archive</footer>
+<footer>
+ © 3v3 Musical Trader · Musical Recording Archive
+</footer>
+
+<script>
+
+// Campi previsti per ogni registrazione
+const musicalFields = [
+ "TITOLO",
+ "DATA",
+ "MASTER",
+ "TEATRO",
+ "CITTÀ",
+ "LOCANDINA",
+ "FORMATO",
+ "DIMENSIONI",
+ "NFT",
+ "NOTE",
+ "CAST"
+];
+
+// Inizialmente il catalogo è vuoto.
+// I dati verranno collegati al database in una fase successiva.
+const musicals = [];
+
+const searchInput = document.getElementById("searchInput");
+const sortSelect = document.getElementById("sortSelect");
+const gridView = document.getElementById("gridView");
+const tableView = document.getElementById("tableView");
+const tableBody = document.getElementById("tableBody");
+const emptyMessage = document.getElementById("emptyMessage");
+const catalogCount = document.getElementById("catalogCount");
+
+const gridButton = document.getElementById("gridButton");
+const tableButton = document.getElementById("tableButton");
+
+let currentView = "grid";
+
+function escapeHtml(value){
+ return String(value ?? "").replace(/[&<>"']/g, function(char){
+  return {
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[char];
+ });
+}
+
+function renderCatalog(){
+
+ const search = searchInput.value.toLowerCase().trim();
+
+ let filtered = musicals.filter(musical =>
+  (musical.TITOLO || "").toLowerCase().includes(search)
+ );
+
+ filtered.sort((a,b) => {
+  const titleA = a.TITOLO || "";
+  const titleB = b.TITOLO || "";
+
+  return sortSelect.value === "az"
+   ? titleA.localeCompare(titleB)
+   : titleB.localeCompare(titleA);
+ });
+
+ catalogCount.textContent =
+  filtered.length + (filtered.length === 1
+   ? " musical presente nell'archivio"
+   : " musical presenti nell'archivio");
+
+ gridView.innerHTML = "";
+ tableBody.innerHTML = "";
+
+ emptyMessage.classList.toggle("hidden", filtered.length > 0);
+ gridView.classList.toggle("hidden", currentView !== "grid");
+ tableView.classList.toggle("hidden", currentView !== "table");
+
+ filtered.forEach(musical => {
+
+  const card = document.createElement("div");
+  card.className = "musical-card";
+
+  const poster = musical.LOCANDINA
+   ? '<img src="' + escapeHtml(musical.LOCANDINA) +
+     '" alt="Locandina" style="width:100%;height:260px;object-fit:cover">'
+   : '<div class="poster">Locandina non disponibile</div>';
+
+  card.innerHTML =
+   poster +
+   '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
+   '<p>' + escapeHtml(musical.DATA || "Data non indicata") + '</p>';
+
+  gridView.appendChild(card);
+
+  const row = document.createElement("tr");
+
+  ["TITOLO","DATA","MASTER","TEATRO","CITTÀ","FORMATO"]
+   .forEach(field => {
+    const cell = document.createElement("td");
+    cell.textContent = musical[field] || "—";
+    row.appendChild(cell);
+   });
+
+  tableBody.appendChild(row);
+
+ });
+
+}
+
+gridButton.addEventListener("click", () => {
+ currentView = "grid";
+ gridButton.classList.add("active");
+ tableButton.classList.remove("active");
+ renderCatalog();
+});
+
+tableButton.addEventListener("click", () => {
+ currentView = "table";
+ tableButton.classList.add("active");
+ gridButton.classList.remove("active");
+ renderCatalog();
+});
+
+searchInput.addEventListener("input", renderCatalog);
+sortSelect.addEventListener("change", renderCatalog);
+
+renderCatalog();
+
+</script>
+
 </body>
 </html>
