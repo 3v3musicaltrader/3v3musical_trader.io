@@ -504,10 +504,15 @@ catalogCount.textContent =
      '" alt="Locandina" style="width:100%;height:260px;object-fit:cover">'
    : '<div class="poster">Poster not avaible</div>';
 
-  card.innerHTML =
+    card.innerHTML =
    poster +
    '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
-   '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>';
+   '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>' +
+   '<button class="add-to-cart">Add to cart</button>';
+
+  card.querySelector(".add-to-cart").addEventListener("click", () => {
+    addToCart(musical);
+  });
 
   gridView.appendChild(card);
 
