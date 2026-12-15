@@ -457,7 +457,7 @@ async function loadMusicals() {
   const { data, error } = await supabaseClient
     .from("Bootlegs")
     .select("*")
-    .order("titolo", { ascending: true });
+    .order("Titolo", { ascending: true });
 
   if (error) {
     console.error("Errore nel caricamento:", error);
@@ -465,18 +465,18 @@ async function loadMusicals() {
   }
 
   musicals = data.map(row => ({
-    TITOLO: row.titolo,
-    DATA: row.data,
-    MASTER: row.master,
-    TEATRO: row.teatro,
-    "CITTÀ": row.citta,
-    LOCANDINA: row.locandina,
-    FORMATO: row.formato,
-    DIMENSIONI: row.dimensioni,
-    NFT: row.nft_scadenza,
-    NOTE: row.note,
-    CAST: row.cast,
-    giftable: row.giftable
+    TITOLO: row.Titolo,
+    DATA: row.Data,
+    MASTER: row.Master,
+    TEATRO: row.Teatro,
+    "CITTÀ": row.Citta,
+    LOCANDINA: row.Locandina,
+    FORMATO: row.Formato,
+    DIMENSIONI: row.Dimensioni,
+    NFT: row.NFT_scadenza,
+    NOTE: row.Note,
+    CAST: row.Cast,
+    giftable: row.Giftable
   }));
 
   renderCatalog();
