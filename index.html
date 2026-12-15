@@ -536,9 +536,13 @@ function addToCart(musical) {
   updateCartCount();
 }
 
- document.getElementById("trade-cart-button").addEventListener("click", () => {
-  alert("Your cart contains " + cart.length + " musicals.");
-});
+ const tradeCartButton = document.getElementById("trade-cart-button");
+
+if (tradeCartButton) {
+  tradeCartButton.addEventListener("click", () => {
+    alert("Your cart contains " + cart.length + " musicals.");
+  });
+}
 
 function renderCatalog(){
 
