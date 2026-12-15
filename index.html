@@ -502,12 +502,12 @@ catalogCount.textContent =
   const poster = musical.LOCANDINA
    ? '<img src="' + escapeHtml(musical.LOCANDINA) +
      '" alt="Locandina" style="width:100%;height:260px;object-fit:cover">'
-   : '<div class="poster">Locandina non disponibile</div>';
+   : '<div class="poster">Poster not avaible</div>';
 
   card.innerHTML =
    poster +
    '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
-   '<p>' + escapeHtml(musical.DATA || "Data non indicata") + '</p>';
+   '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>';
 
   gridView.appendChild(card);
 
