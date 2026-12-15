@@ -277,6 +277,10 @@ footer{
 
  <nav>
   <a href="#home">Home</a>
+  <a href="#archivio">Collection</a>
+  <a href="#info">About</a>
+</nav>
+  <a href="#home">Home</a>
   <a href="#archivio">Archivio</a>
   <a href="#trading">Trading List</a>
   <a href="#wanted">Wanted List</a>
@@ -285,29 +289,26 @@ footer{
 </header>
 
 <section class="hero" id="home">
- <small>The musical collection</small>
+ <small>My musical collection</small>
 
- <h1>Il palcoscenico continua qui.</h1>
+ <h1>All my Bootlegs</h1>
 
  <p>
- Un archivio dedicato alle registrazioni di musical.
- Esplora la collezione, scopri i titoli disponibili
- e trova nuove registrazioni da aggiungere alla tua raccolta.
+ Hi, here you can find my list with all my bootleg.
+ I'm open to trade so let me know if you want somethings!
  </p>
 
- <a class="btn" href="#archivio">Esplora l'archivio</a>
- <a class="btn alt" href="#trading">Scopri gli scambi</a>
+ <a class="btn" href="#archivio">Explore</a>
 </section>
 
 <main>
 
 <section id="archivio">
 
- <h2>Archivio Musical</h2>
+ <h2>Bootleg Archive</h2>
 
  <p class="intro">
- Esplora tutte le registrazioni presenti nella collezione.
- Cerca un titolo oppure consulta il catalogo nelle due visualizzazioni.
+ Here you have my full collection! Hope you find something interesting!
  </p>
 
  <div class="catalog-tools">
@@ -315,27 +316,27 @@ footer{
   <input
    type="search"
    id="searchInput"
-   placeholder="Cerca un musical..."
-   aria-label="Cerca un musical"
+   placeholder="Search for a musical..."
+   aria-label="Search for a musical"
   >
 
   <select id="sortSelect" aria-label="Ordina catalogo">
-   <option value="az">Titolo: A – Z</option>
-   <option value="za">Titolo: Z – A</option>
+   <option value="az">Title: A – Z</option>
+   <option value="za">Title: Z – A</option>
   </select>
 
   <button class="view-button active" id="gridButton">
-   Locandine
+   Posters
   </button>
 
   <button class="view-button" id="tableButton">
-   Tabella
+   Table
   </button>
 
  </div>
 
  <div class="catalog-info" id="catalogCount">
-  0 musical presenti nell'archivio
+  0 bootlegs in my collection
  </div>
 
  <div id="gridView" class="musical-grid"></div>
@@ -357,64 +358,27 @@ footer{
  </div>
 
  <div id="emptyMessage" class="empty-message">
-  <h3>La collezione sta prendendo forma!</h3>
   <p>
-   Al momento non ci sono musical da visualizzare.
-   I titoli aggiunti al catalogo compariranno qui.
+   There are no musicals to display yet.
+   Musicals added to the collection will appear here.
   </p>
- </div>
-
-</section>
-
-<section id="trading" style="padding-top:75px">
-
- <h2>Trading List</h2>
-
- <p class="intro">
- Le registrazioni disponibili per lo scambio.
- Qui potrai consultare i titoli che fanno parte della tua lista di trading.
- </p>
-
- <div class="cards">
-  <div class="card">
-   <small>EXCHANGE</small>
-   <h3>Prossimamente</h3>
-   <p>
-    La lista delle registrazioni disponibili sarà consultabile in questa sezione.
-   </p>
-  </div>
- </div>
-
-</section>
-
-<section id="wanted" style="padding-top:75px">
-
- <h2>Wanted List</h2>
-
- <p class="intro">
- I musical e le registrazioni che stai cercando.
- </p>
-
- <div class="cards">
-  <div class="card">
-   <small>WANTED</small>
-   <h3>Prossimamente</h3>
-   <p>
-    Qui troverai la lista delle registrazioni ricercate.
-   </p>
-  </div>
  </div>
 
 </section>
 
 <section id="info" style="padding-top:75px">
 
- <h2>Benvenuto su 3v3 Musical Trader</h2>
+ <h2>RULES</h2>
 
  <p class="intro">
- Un progetto dedicato agli appassionati di teatro musicale,
- alla raccolta di registrazioni e alla condivisione della passione
- per il musical.
+1. Don't ask a trade for a bootleg with a NFT mark, wait for the date to be expired 
+2. Don't post any bootleg online, this is an amaizing community so don't try to ruin it
+3. I don't trade for Rips so don't send me them 
+4. Don't reuse the link that i send you, most of the time the link expired in a couple of days so it's also not very smart
+5. I try to respect every rules and try to be as clear a possible so if there's something wrong in my list please let me know 
+6. I usually respond in 1-2 days so don't worry if i don't reach you immediatly
+7. The person who start the trade is the first to send the link
+8. English is not my native language so excuse me if i make some mistake 
  </p>
 
 </section>
@@ -526,8 +490,8 @@ function renderCatalog(){
 
  catalogCount.textContent =
   filtered.length + (filtered.length === 1
-   ? " musical presente nell'archivio"
-   : " musical presenti nell'archivio");
+   ? " Musical in my collection"
+   : " Musicals in my collection);
 
  gridView.innerHTML = "";
  tableBody.innerHTML = "";
