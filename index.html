@@ -423,6 +423,7 @@ async function loadMusicals() {
   }
 
   musicals = data.map(row => ({
+       id: row.id,
     TITOLO: row.Titolo,
     DATA: row.Data,
     MASTER: row.Master,
@@ -463,6 +464,20 @@ function escapeHtml(value){
    "'":"&#39;"
   }[char];
  });
+}
+ 
+let cart = [];
+
+function addToCart(musical) {
+  const alreadyAdded = cart.some(item => item.id === musical.id);
+
+  if (alreadyAdded) {
+    alert("This musical is already in your cart!");
+    return;
+  }
+
+  cart.push(musical);
+  alert(musical.TITOLO + " added to cart!");
 }
 
 function renderCatalog(){
