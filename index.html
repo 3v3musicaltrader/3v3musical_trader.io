@@ -488,10 +488,10 @@ function renderCatalog(){
    : titleB.localeCompare(titleA);
  });
 
- catalogCount.textContent =
+catalogCount.textContent =
   filtered.length + (filtered.length === 1
    ? " Musical in my collection"
-   : " Musicals in my collection);
+   : " Musicals in my collection");
 
  gridView.innerHTML = "";
  tableBody.innerHTML = "";
