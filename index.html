@@ -356,7 +356,7 @@ footer{
 
   <p id="cart-count">Your cart is empty</p>
 
-  <div id="cart-items"></div>
+  <div id="cart-items-old"></div>
 
 </section>
  
@@ -552,6 +552,44 @@ function addToCart(musical) {
 
   cart.push(musical);
   updateCartCount();
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cart-items");
+
+  cartItems.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    return;
+  }
+
+  cart.forEach((musical, index) => {
+    const item = document.createElement("div");
+
+    item.style.padding = "12px 0";
+    item.style.borderBottom = "1px solid #49434f";
+
+    item.innerHTML = `
+      <strong>${escapeHtml(musical.TITOLO)}</strong>
+      <p>Master: ${escapeHtml(musical.MASTER || "Not specified")}</p>
+      <p>City: ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
+      ${musical.LOCANDINA
+        ? `<img src="${escapeHtml(musical.LOCANDINA)}" style="width:70px;margin:8px 0;">`
+        : ""}
+      <br>
+      <button onclick="removeFromCart(${index})">Remove</button>
+    `;
+
+    cartItems.appendChild(item);
+  });
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartCount();
+  renderCart();
 }
 
 function renderCatalog(){
