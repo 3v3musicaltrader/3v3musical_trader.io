@@ -922,6 +922,77 @@ backToCartButton.addEventListener("click", () => {
   requestScreen.style.display = "none";
   tradeCartPanel.style.display = "block";
 });
+ 
+const sendRequestButton = document.getElementById("send-request-button");
+
+sendRequestButton.addEventListener("click", async () => {
+  const name = document.getElementById("request-name").value.trim();
+  const email = document.getElementById("request-email").value.trim();
+  const collectionLink = document.getElementById("request-link").value.trim();
+
+  if (!name || !email) {
+    alert("Please enter your name and email.");
+    return;
+  }
+
+  if (!document.getElementById("request-email").checkValidity()) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  sendRequestButton.disabled = true;
+  sendRequestButton.textContent = "Sending...";
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "send-trade-request",
+      {
+        body: {
+          name,
+          email,
+          collectionLink,
+          musicals: cart.map(musical => ({
+            TITOLO: musical.TITOLO,
+            CITTÀ: musical["CITTÀ"],
+            MASTER: musical.MASTER
+          }))
+        }
+      }
+    );
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Request could not be sent.");
+    }
+
+    alert("Your request has been sent successfully!");
+
+    cart = [];
+    updateCartCount();
+    renderCart();
+
+    requestScreen.style.display = "none";
+
+    document.getElementById("request-name").value = "";
+    document.getElementById("request-email").value = "";
+    document.getElementById("request-link").value = "";
+
+  } catch (error) {
+    console.error("Request error:", error);
+    alert("Something went wrong. Please try again.");
+  } finally {
+    sendRequestButton.disabled = false;
+    sendRequestButton.textContent = "Send Request";
+  }
+});
 </script>
 
 </body>
