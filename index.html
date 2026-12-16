@@ -60,6 +60,62 @@
   z-index: 99999 !important;
   box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
+ 
+.cart-item-card {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  margin: 15px 0;
+  background: #1c1b23;
+  border: 1px solid #39343f;
+  border-radius: 7px;
+  align-items: center;
+}
+
+.cart-item-card img {
+  width: 85px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-info h3 {
+  margin: 0 0 12px;
+}
+
+.cart-item-info p {
+  margin: 6px 0;
+  color: #aaa4ae;
+  font-size: 14px;
+}
+
+.cart-item-remove {
+  margin-top: 10px;
+  background: transparent;
+  color: #d9ad67;
+  border: 1px solid #d9ad67;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cart-continue-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #d9ad67;
+  color: #17130e;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 *{box-sizing:border-box}
 
 html{scroll-behavior:smooth}
@@ -555,6 +611,7 @@ function addToCart(musical) {
   renderCart();
 }
 
+
 function renderCart() {
   const cartItems = document.getElementById("cart-items");
 
@@ -567,19 +624,22 @@ function renderCart() {
 
   cart.forEach((musical, index) => {
     const item = document.createElement("div");
+    item.className = "cart-item-card";
 
-    item.style.padding = "12px 0";
-    item.style.borderBottom = "1px solid #49434f";
+    const poster = musical.LOCANDINA
+      ? `<img src="${escapeHtml(musical.LOCANDINA)}" alt="Musical poster">`
+      : `<div class="poster" style="width:85px;height:120px;">No poster</div>`;
 
     item.innerHTML = `
-      <strong>${escapeHtml(musical.TITOLO)}</strong>
-      <p>Master: ${escapeHtml(musical.MASTER || "Not specified")}</p>
-      <p>City: ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
-      ${musical.LOCANDINA
-        ? `<img src="${escapeHtml(musical.LOCANDINA)}" style="width:70px;margin:8px 0;">`
-        : ""}
-      <br>
-      <button onclick="removeFromCart(${index})">Remove</button>
+      ${poster}
+      <div class="cart-item-info">
+        <h3>${escapeHtml(musical.TITOLO)}</h3>
+        <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
+        <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
+        <button class="cart-item-remove" onclick="removeFromCart(${index})">
+          Remove
+        </button>
+      </div>
     `;
 
     cartItems.appendChild(item);
