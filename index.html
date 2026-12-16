@@ -115,6 +115,72 @@
   font-weight: bold;
   cursor: pointer;
 }
+ 
+.request-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.request-box {
+  width: 100%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #211f20;
+  color: #fff4df;
+  border: 1px solid #d9ad67;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 5px 30px rgba(0,0,0,0.6);
+}
+
+.request-box h2 {
+  color: #d9ad67;
+  margin-top: 0;
+}
+
+.request-box label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 7px;
+}
+
+.request-box input {
+  width: 100%;
+  padding: 12px;
+  background: #171619;
+  color: white;
+  border: 1px solid #49434f;
+  border-radius: 5px;
+}
+
+#send-request-button,
+#back-to-cart-button {
+  margin-top: 20px;
+  padding: 13px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#send-request-button {
+  background: #d9ad67;
+  color: #17130e;
+  border: none;
+  font-weight: bold;
+}
+
+#back-to-cart-button {
+  background: transparent;
+  color: #fff4df;
+  border: 1px solid #d9ad67;
+}
+
 
 *{box-sizing:border-box}
 
@@ -642,8 +708,15 @@ function renderCart() {
       </div>
     `;
 
-    cartItems.appendChild(item);
+        cartItems.appendChild(item);
   });
+
+  const continueButton = document.createElement("button");
+  continueButton.className = "cart-continue-button";
+  continueButton.textContent = "Continue to Request";
+  continueButton.onclick = openRequestScreen;
+
+  cartItems.appendChild(continueButton);
 }
 
 function removeFromCart(index) {
@@ -738,6 +811,26 @@ sortSelect.addEventListener("change", renderCatalog);
 loadMusicals();
 
 </script>
+ <div id="request-screen" class="request-screen">
+  <div class="request-box">
+    <h2>Send a Trade Request</h2>
+
+    <label>Name</label>
+    <input type="text" id="request-name" placeholder="Your name">
+
+    <label>Email</label>
+    <input type="email" id="request-email" placeholder="Your email">
+
+    <label>Link to Your Collection</label>
+    <input type="url" id="request-link" placeholder="Your collection link">
+
+    <h3>Selected Musicals</h3>
+    <div id="request-items"></div>
+
+    <button id="send-request-button">Send Request</button>
+    <button id="back-to-cart-button">Back to Cart</button>
+  </div>
+</div>
  <div id="trade-cart-panel" class="trade-cart-panel" style="display:none;">
   <h2>My Trade Cart</h2>
   <div id="cart-items"></div>
@@ -760,10 +853,15 @@ loadMusicals();
   </svg>
   <span id="trade-cart-count" class="trade-cart-count"></span>
 </button>
- <script>
+ 
+<script>
 const tradeCartButton = document.getElementById("trade-cart-button");
 const tradeCartPanel = document.getElementById("trade-cart-panel");
 const closeCartButton = document.getElementById("close-cart");
+
+const requestScreen = document.getElementById("request-screen");
+const requestItems = document.getElementById("request-items");
+const backToCartButton = document.getElementById("back-to-cart-button");
 
 tradeCartButton.addEventListener("click", () => {
   tradeCartPanel.style.display = "block";
@@ -772,6 +870,59 @@ tradeCartButton.addEventListener("click", () => {
 closeCartButton.addEventListener("click", () => {
   tradeCartPanel.style.display = "none";
 });
+
+function openRequestScreen() {
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  renderRequestItems();
+  tradeCartPanel.style.display = "none";
+  requestScreen.style.display = "flex";
+}
+
+function renderRequestItems() {
+  requestItems.innerHTML = "";
+
+  cart.forEach((musical, index) => {
+    const item = document.createElement("div");
+    item.className = "cart-item-card";
+
+    const poster = musical.LOCANDINA
+      ? `<img src="${escapeHtml(musical.LOCANDINA)}" alt="Musical poster">`
+      : "";
+
+    item.innerHTML = `
+      ${poster}
+      <div class="cart-item-info">
+        <h3>${escapeHtml(musical.TITOLO)}</h3>
+        <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
+        <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
+        <button class="cart-item-remove" onclick="removeRequestItem(${index})">
+          Remove
+        </button>
+      </div>
+    `;
+
+    requestItems.appendChild(item);
+  });
+}
+
+function removeRequestItem(index) {
+  removeFromCart(index);
+  renderRequestItems();
+
+  if (cart.length === 0) {
+    requestScreen.style.display = "none";
+  }
+}
+
+backToCartButton.addEventListener("click", () => {
+  requestScreen.style.display = "none";
+  tradeCartPanel.style.display = "block";
+});
 </script>
+
 </body>
 </html>
