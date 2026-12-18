@@ -172,6 +172,58 @@
   color: #d9ad67;
   margin-top: 0;
 }
+ #versions-list {
+  margin-top: 20px;
+}
+
+.version-card {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #1c1b23;
+  border: 1px solid #39343f;
+  border-radius: 7px;
+}
+
+.version-card img {
+  width: 85px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.version-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.version-info p {
+  color: #aaa4ae;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.version-add-button {
+  background: #d9ad67;
+  color: #17130e;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#close-versions-button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  background: transparent;
+  color: #fff4df;
+  border: 1px solid #d9ad67;
+  border-radius: 5px;
+  cursor: pointer;
+}
 
 .request-box label {
   display: block;
@@ -787,21 +839,39 @@ function renderCatalog(){
 
  const search = searchInput.value.toLowerCase().trim();
 
+ // Filtra le registrazioni in base al titolo
  let filtered = musicals.filter(musical =>
   (musical.TITOLO || "").toLowerCase().includes(search)
  );
 
- filtered.sort((a,b) => {
-  const titleA = a.TITOLO || "";
-  const titleB = b.TITOLO || "";
+ // Raggruppa le registrazioni con lo stesso titolo
+ const groupsMap = new Map();
 
-  return sortSelect.value === "az"
-   ? titleA.localeCompare(titleB)
-   : titleB.localeCompare(titleA);
+ filtered.forEach(musical => {
+  const key = (musical.TITOLO || "").trim().toLowerCase();
+
+  if (!groupsMap.has(key)) {
+   groupsMap.set(key, {
+    title: musical.TITOLO,
+    versions: []
+   });
+  }
+
+  groupsMap.get(key).versions.push(musical);
  });
 
-catalogCount.textContent =
-  filtered.length + (filtered.length === 1
+ // Trasforma i gruppi in un array
+ let groups = Array.from(groupsMap.values());
+
+ // Ordina i musical
+ groups.sort((a,b) => {
+  return sortSelect.value === "az"
+   ? (a.title || "").localeCompare(b.title || "")
+   : (b.title || "").localeCompare(a.title || "");
+ });
+
+ catalogCount.textContent =
+  groups.length + (groups.length === 1
    ? " Musical in my collection"
    : " Musicals in my collection");
 
@@ -812,39 +882,71 @@ catalogCount.textContent =
  gridView.classList.toggle("hidden", currentView !== "grid");
  tableView.classList.toggle("hidden", currentView !== "table");
 
- filtered.forEach(musical => {
+ // Crea una sola scheda per ogni musical
+ groups.forEach(group => {
 
   const card = document.createElement("div");
   card.className = "musical-card";
 
+  const musical = group.versions[0];
+  const multipleVersions = group.versions.length > 1;
+
   const poster = musical.LOCANDINA
    ? '<img src="' + escapeHtml(musical.LOCANDINA) +
-     '" alt="Locandina" style="width:100%;height:260px;object-fit:cover">'
-   : '<div class="poster">Poster not avaible</div>';
+     '" alt="Musical poster" style="width:100%;height:260px;object-fit:cover">'
+   : '<div class="poster">Poster not available</div>';
 
-    const isInCart = cart.some(item => item.id === musical.id);
+  const isInCart = cart.some(item => item.id === musical.id);
 
-card.innerHTML =
-  poster +
-  '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
-  '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>' +
-  `<button class="add-to-cart ${isInCart ? "selected" : ""}" 
-    aria-label="${isInCart ? "Remove from cart" : "Add to cart"}">
-    ${isInCart ? "−" : "+"}
-  </button>`;
+  const anyVersionInCart = group.versions.some(version =>
+   cart.some(item => item.id === version.id)
+  );
 
-card.querySelector(".add-to-cart").addEventListener("click", () => {
-  if (isInCart) {
-    const index = cart.findIndex(item => item.id === musical.id);
-    removeFromCart(index);
-  } else {
-    addToCart(musical);
-  }
+  card.innerHTML =
+   '<div class="card-poster">' + poster + '</div>' +
+   '<h3>' + escapeHtml(group.title) + '</h3>' +
+   (multipleVersions
+    ? '<p>' + group.versions.length + ' versions</p>'
+    : '<p>Date: ' + escapeHtml(musical.DATA || "Not specified") +
+      '<br>City: ' + escapeHtml(musical["CITTÀ"] || "Not specified") +
+      '<br>Master: ' + escapeHtml(musical.MASTER || "Not specified") +
+      '</p>') +
+   `<button class="add-to-cart ${!multipleVersions && isInCart ? "selected" : ""} ${multipleVersions && anyVersionInCart ? "selected" : ""}"
+      aria-label="${multipleVersions ? "Choose a version" : isInCart ? "Remove from cart" : "Add to cart"}">
+      ${!multipleVersions && isInCart ? "−" : "+"}
+    </button>`;
 
-  renderCatalog();
-});
+  // Clic sulla copertina
+  card.querySelector(".card-poster").addEventListener("click", () => {
+   if (multipleVersions) {
+    openVersionsModal(group.versions);
+   }
+  });
+
+  // Pulsante del carrello
+  card.querySelector(".add-to-cart").addEventListener("click", () => {
+
+   if (multipleVersions) {
+    openVersionsModal(group.versions);
+   } else {
+    if (isInCart) {
+     const index = cart.findIndex(item => item.id === musical.id);
+     removeFromCart(index);
+    } else {
+     addToCart(musical);
+    }
+
+    renderCatalog();
+   }
+
+  });
 
   gridView.appendChild(card);
+
+ });
+
+ // Nella tabella manteniamo tutte le registrazioni separate
+ filtered.forEach(musical => {
 
   const row = document.createElement("tr");
 
@@ -881,6 +983,13 @@ sortSelect.addEventListener("change", renderCatalog);
 loadMusicals();
 
 </script>
+ <div id="versions-modal" class="request-screen">
+  <div class="request-box">
+    <h2 id="versions-title">Choose a Version</h2>
+    <div id="versions-list"></div>
+    <button id="close-versions-button">Close</button>
+  </div>
+</div>
  <div id="request-screen" class="request-screen">
   <div class="request-box">
     <h2>Send a Trade Request</h2>
@@ -917,6 +1026,70 @@ const tradeCartPanel = document.getElementById("trade-cart-panel");
 const requestScreen = document.getElementById("request-screen");
 const requestItems = document.getElementById("request-items");
 const backToCartButton = document.getElementById("back-to-cart-button");
+const versionsModal = document.getElementById("versions-modal");
+const versionsTitle = document.getElementById("versions-title");
+const versionsList = document.getElementById("versions-list");
+const closeVersionsButton = document.getElementById("close-versions-button");
+
+ function openVersionsModal(versions) {
+
+  versionsTitle.textContent = versions[0].TITOLO;
+  versionsList.innerHTML = "";
+
+  versions.forEach(musical => {
+
+    const isInCart = cart.some(item => item.id === musical.id);
+
+    const versionCard = document.createElement("div");
+    versionCard.className = "version-card";
+
+    const poster = musical.LOCANDINA
+      ? `<img src="${escapeHtml(musical.LOCANDINA)}" alt="Musical poster">`
+      : `<div class="poster" style="width:85px;height:120px;">No poster</div>`;
+
+    versionCard.innerHTML = `
+      ${poster}
+
+      <div class="version-info">
+        <p><strong>Date:</strong> ${escapeHtml(musical.DATA || "Not specified")}</p>
+        <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
+        <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
+        <button class="version-add-button">
+          ${isInCart ? "Remove from Cart" : "Add to Cart"}
+        </button>
+      </div>
+    `;
+
+    versionCard.querySelector(".version-add-button").addEventListener("click", () => {
+
+      if (isInCart) {
+        const index = cart.findIndex(item => item.id === musical.id);
+        removeFromCart(index);
+      } else {
+        addToCart(musical);
+      }
+
+      openVersionsModal(versions);
+      renderCatalog();
+
+    });
+
+    versionsList.appendChild(versionCard);
+
+  });
+
+  versionsModal.style.display = "flex";
+}
+
+closeVersionsButton.addEventListener("click", () => {
+  versionsModal.style.display = "none";
+});
+
+versionsModal.addEventListener("click", (event) => {
+  if (event.target === versionsModal) {
+    versionsModal.style.display = "none";
+  }
+});
 
 tradeCartButton.addEventListener("click", () => {
   tradeCartPanel.style.display = "block";
