@@ -365,6 +365,38 @@ h2{font-size:28px}
  font-size:13px;
 }
 
+ .add-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 16px 16px auto;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #d9ad67;
+  background: #211f20;
+  color: #d9ad67;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-to-cart:hover {
+  background: #39343f;
+  transform: scale(1.08);
+}
+
+.add-to-cart.selected {
+  border-color: #c75b55;
+  color: #e47770;
+}
+
+.add-to-cart.selected:hover {
+  background: #402426;
+}
+
 .table-container{
  overflow-x:auto;
 }
@@ -724,6 +756,7 @@ function removeFromCart(index) {
   cart.splice(index, 1);
   updateCartCount();
   renderCart();
+  renderCatalog();
 }
 
 function renderCatalog(){
@@ -765,15 +798,27 @@ catalogCount.textContent =
      '" alt="Locandina" style="width:100%;height:260px;object-fit:cover">'
    : '<div class="poster">Poster not avaible</div>';
 
-    card.innerHTML =
-   poster +
-   '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
-   '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>' +
-   '<button class="add-to-cart">Add to cart</button>';
+    const isInCart = cart.some(item => item.id === musical.id);
 
-  card.querySelector(".add-to-cart").addEventListener("click", () => {
+card.innerHTML =
+  poster +
+  '<h3>' + escapeHtml(musical.TITOLO) + '</h3>' +
+  '<p>' + escapeHtml(musical.DATA || "Date not provided") + '</p>' +
+  `<button class="add-to-cart ${isInCart ? "selected" : ""}" 
+    aria-label="${isInCart ? "Remove from cart" : "Add to cart"}">
+    ${isInCart ? "−" : "+"}
+  </button>`;
+
+card.querySelector(".add-to-cart").addEventListener("click", () => {
+  if (isInCart) {
+    const index = cart.findIndex(item => item.id === musical.id);
+    removeFromCart(index);
+  } else {
     addToCart(musical);
-  });
+  }
+
+  renderCatalog();
+});
 
   gridView.appendChild(card);
 
