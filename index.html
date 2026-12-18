@@ -718,6 +718,7 @@ async function loadMusicals() {
   musicals = data.map(row => ({
        id: row.id,
     TITOLO: row.Titolo,
+    GRUPPO: row.Gruppo,
     DATA: row.Data,
     MASTER: row.Master,
     TEATRO: row.Teatro,
@@ -841,18 +842,19 @@ function renderCatalog(){
 
  // Filtra le registrazioni in base al titolo
  let filtered = musicals.filter(musical =>
-  (musical.TITOLO || "").toLowerCase().includes(search)
- );
+  (musical.TITOLO || "").toLowerCase().includes(search) ||
+  (musical.GRUPPO || "").toLowerCase().includes(search)
+);
 
  // Raggruppa le registrazioni con lo stesso titolo
  const groupsMap = new Map();
 
  filtered.forEach(musical => {
-  const key = (musical.TITOLO || "").trim().toLowerCase();
+  const key = (musical.GRUPPO || musical.TITOLO || "").trim().toLowerCase();
 
   if (!groupsMap.has(key)) {
    groupsMap.set(key, {
-    title: musical.TITOLO,
+    title: musical.GRUPPO || musical.TITOLO,
     versions: []
    });
   }
@@ -1033,7 +1035,7 @@ const closeVersionsButton = document.getElementById("close-versions-button");
 
  function openVersionsModal(versions) {
 
-  versionsTitle.textContent = versions[0].TITOLO;
+  versionsTitle.textContent = versions[0].GRUPPO || versions[0].TITOLO;
   versionsList.innerHTML = "";
 
   versions.forEach(musical => {
@@ -1051,6 +1053,7 @@ const closeVersionsButton = document.getElementById("close-versions-button");
       ${poster}
 
       <div class="version-info">
+      <h3>${escapeHtml(musical.TITOLO)}</h3>
         <p><strong>Date:</strong> ${escapeHtml(musical.DATA || "Not specified")}</p>
         <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
         <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
