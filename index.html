@@ -888,7 +888,6 @@ loadMusicals();
  <div id="trade-cart-panel" class="trade-cart-panel" style="display:none;">
   <h2>My Trade Cart</h2>
   <div id="cart-items"></div>
-  <button id="close-cart">Close</button>
 </div>
 <button id="trade-cart-button" class="trade-cart-button" aria-label="Open Your Wants">
   <span>Your Wants</span>
@@ -898,7 +897,6 @@ loadMusicals();
 <script>
 const tradeCartButton = document.getElementById("trade-cart-button");
 const tradeCartPanel = document.getElementById("trade-cart-panel");
-const closeCartButton = document.getElementById("close-cart");
 
 const requestScreen = document.getElementById("request-screen");
 const requestItems = document.getElementById("request-items");
@@ -908,8 +906,14 @@ tradeCartButton.addEventListener("click", () => {
   tradeCartPanel.style.display = "block";
 });
 
-closeCartButton.addEventListener("click", () => {
-  tradeCartPanel.style.display = "none";
+document.addEventListener("click", (event) => {
+  if (
+    tradeCartPanel.style.display === "block" &&
+    !tradeCartPanel.contains(event.target) &&
+    !tradeCartButton.contains(event.target)
+  ) {
+    tradeCartPanel.style.display = "none";
+  }
 });
 
 function openRequestScreen() {
