@@ -700,6 +700,7 @@ function renderCart() {
       ${poster}
       <div class="cart-item-info">
         <h3>${escapeHtml(musical.TITOLO)}</h3>
+        <p><strong>Date:</strong> ${escapeHtml(musical.DATA || "Not specified")}</p>
         <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
         <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
         <button class="cart-item-remove" onclick="removeFromCart(${index})">
@@ -897,6 +898,7 @@ function renderRequestItems() {
       ${poster}
       <div class="cart-item-info">
         <h3>${escapeHtml(musical.TITOLO)}</h3>
+        <p><strong>Date:</strong> ${escapeHtml(musical.DATA || "Not specified")}</p>
         <p><strong>City:</strong> ${escapeHtml(musical["CITTÀ"] || "Not specified")}</p>
         <p><strong>Master:</strong> ${escapeHtml(musical.MASTER || "Not specified")}</p>
         <button class="cart-item-remove" onclick="removeRequestItem(${index})">
@@ -949,25 +951,26 @@ sendRequestButton.addEventListener("click", async () => {
   sendRequestButton.textContent = "Sending...";
 
   try {
-    const { data, error } = await supabaseClient.functions.invoke(
-      "send-trade-request",
-      {
-        body: {
-          name,
-          email,
-          collectionLink,
-          musicals: cart.map(musical => ({
-            TITOLO: musical.TITOLO,
-            CITTÀ: musical["CITTÀ"],
-            MASTER: musical.MASTER
-          }))
-        }
+  const { data, error } = await supabaseClient.functions.invoke(
+    "send-trade-request",
+    {
+      body: {
+        name,
+        email,
+        collectionLink,
+        musicals: cart.map(musical => ({
+          TITOLO: musical.TITOLO,
+          DATA: musical.DATA,
+          CITTÀ: musical["CITTÀ"],
+          MASTER: musical.MASTER
+        }))
       }
-    );
-
-    if (error) {
-      throw error;
     }
+  );
+
+  if (error) {
+    throw error;
+  }
 
     if (!data || !data.success) {
       throw new Error(data?.error || "Request could not be sent.");
