@@ -172,6 +172,23 @@
   color: #d9ad67;
   margin-top: 0;
 }
+ #close-info-button {
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: #211f20;
+  color: #d9ad67;
+  border: 1px solid #d9ad67;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#close-info-button:hover {
+  background: #d9ad67;
+  color: #17130e;
+}
  #versions-list {
   margin-top: 20px;
 }
@@ -1054,7 +1071,6 @@ loadMusicals();
   <div class="request-box">
     <h2 id="versions-title">Choose a Version</h2>
     <div id="versions-list"></div>
-    <button id="close-versions-button">Close</button>
   </div>
 </div>
  <div id="info-modal" class="request-screen">
