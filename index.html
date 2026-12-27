@@ -962,9 +962,9 @@ groups.sort((a, b) => {
 });
 
  catalogCount.textContent =
-  groups.length + (groups.length === 1
-   ? " Bootleg in my collection"
-   : " Bootlegs in my collection");
+  filtered.length + (filtered.length === 1 ? " bootleg" : " bootlegs") +
+  " of " +
+  groups.length + (groups.length === 1 ? " different show" : " different shows");
 
  gridView.innerHTML = "";
  tableBody.innerHTML = "";
