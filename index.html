@@ -909,7 +909,9 @@ function removeFromCart(index) {
   renderCart();
   renderCatalog();
 }
-
+function titleForSorting(title) {
+  return (title || "").replace(/^the\s+/i, "").trim();
+}
 function renderCatalog(){
 
  const search = searchInput.value.toLowerCase().trim();
@@ -919,6 +921,14 @@ function renderCatalog(){
   (musical.TITOLO || "").toLowerCase().includes(search) ||
   (musical.GRUPPO || "").toLowerCase().includes(search)
 );
+ filtered.sort((a, b) => {
+  const titleA = titleForSorting(a.TITOLO);
+  const titleB = titleForSorting(b.TITOLO);
+
+  return sortSelect.value === "az"
+    ? titleA.localeCompare(titleB)
+    : titleB.localeCompare(titleA);
+});
 
  // Raggruppa le registrazioni con lo stesso titolo
  const groupsMap = new Map();
@@ -939,12 +949,15 @@ function renderCatalog(){
  // Trasforma i gruppi in un array
  let groups = Array.from(groupsMap.values());
 
- // Ordina i musical
- groups.sort((a,b) => {
+ // Ordina i musical ignorando "The" iniziale
+groups.sort((a, b) => {
+  const titleA = titleForSorting(a.title);
+  const titleB = titleForSorting(b.title);
+
   return sortSelect.value === "az"
-   ? (a.title || "").localeCompare(b.title || "")
-   : (b.title || "").localeCompare(a.title || "");
- });
+    ? titleA.localeCompare(titleB)
+    : titleB.localeCompare(titleA);
+});
 
  catalogCount.textContent =
   groups.length + (groups.length === 1
